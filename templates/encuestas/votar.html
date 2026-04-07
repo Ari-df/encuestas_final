@@ -1,0 +1,21 @@
+{% extends 'encuestas/base.html' %}
+{% block content %}
+<h2>{{ pregunta.texto }}</h2>
+<form method="post">
+    {% csrf_token %}
+    {% for opcion in pregunta.opciones.all %}
+        <div style="margin:10px 0;">
+            <input type="radio" name="opcion" 
+                   value="{{ opcion.id }}" id="op{{ opcion.id }}">
+            <label for="op{{ opcion.id }}">{{ opcion.texto }}</label>
+        </div>
+    {% endfor %}
+    <br>
+    <button type="submit" style="background:#c0392b; color:white; 
+            padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">
+        Votar
+    </button>
+</form>
+<br>
+<a href="{% url 'index' %}">← Volver</a>
+{% endblock %}

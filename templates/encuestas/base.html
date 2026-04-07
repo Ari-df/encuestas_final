@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Encuestas Electorales Perú</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; 
+               margin: 0 auto; padding: 20px; }
+        h1 { color: #c0392b; }
+        nav { margin-bottom: 20px; }
+        nav a { 
+            margin-right: 15px; 
+            text-decoration: none; 
+            color: #c0392b;
+            padding: 5px 10px;
+        }
+        nav a:hover {
+            background-color: #c0392b;
+            color: white;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <h1>🗳️ Encuestas Electorales - Perú 2026</h1>
+    <nav>
+        <a href="{% url 'index' %}">🏠 Inicio</a>
+        <a href="{% url 'crear_pregunta' %}">📝 Crear Pregunta</a>
+        <a href="{% url 'crear_opcion' %}">➕ Crear Candidato</a>
+        <a href="{% url 'resultados' %}">📊 Resultados</a>
+    </nav>
+    {% block content %}{% endblock %}
+</body>
+</html>

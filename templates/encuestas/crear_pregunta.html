@@ -1,0 +1,32 @@
+{% extends 'encuestas/base.html' %}
+{% block content %}
+<h2>📝 Nueva pregunta electoral</h2>
+
+{% if messages %}
+    {% for msg in messages %}
+        <div style="padding:10px; background:#d4edda; border-radius:5px; margin:10px 0;">
+            {{ msg }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<form method="post" style="max-width:600px;">
+    {% csrf_token %}
+    <div style="margin-bottom:15px;">
+        <label><strong>{{ form.texto.label }}</strong></label><br>
+        {{ form.texto }}
+        {% if form.texto.errors %}
+            <p style="color:red;">{{ form.texto.errors }}</p>
+        {% endif %}
+    </div>
+    <button type="submit" style="background:#c0392b; color:white; 
+            padding:10px 20px; border:none; border-radius:5px; cursor:pointer;">
+        Guardar pregunta
+    </button>
+    <a href="{% url 'index' %}" style="margin-left:10px;">Cancelar</a>
+</form>
+
+<hr>
+<p>Después de crear la pregunta, 
+   <a href="{% url 'crear_opcion' %}">agrega los candidatos aquí →</a></p>
+{% endblock %}

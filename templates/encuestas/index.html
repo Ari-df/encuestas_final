@@ -1,0 +1,12 @@
+{% extends 'encuestas/base.html' %}
+{% block content %}
+<h2>Preguntas disponibles</h2>
+{% for pregunta in preguntas %}
+    <div style="border:1px solid #ddd; padding:15px; margin:10px 0; border-radius:8px;">
+        <h3>{{ pregunta.texto }}</h3>
+        <a href="{% url 'votar' pregunta.id %}">➡️ Votar</a>
+    </div>
+{% empty %}
+    <p>No hay preguntas aún. <a href="/admin/">Agrégalas desde el admin.</a></p>
+{% endfor %}
+{% endblock %}

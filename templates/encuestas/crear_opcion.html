@@ -1,0 +1,26 @@
+{% extends 'encuestas/base.html' %}
+{% block content %}
+<h2>➕ Agregar Candidato</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Guardar Candidato</button>
+</form>
+
+<h3>📋 Encuestas y candidatos existentes:</h3>
+{% for pregunta in preguntas %}
+    <div style="border:1px solid #ddd; margin:10px 0; padding:10px;">
+        <h4>{{ pregunta.texto }}</h4>
+        <ul>
+            {% for opcion in pregunta.opciones.all %}
+                <li>{{ opcion.texto }} - {{ opcion.votos }} votos</li>
+            {% empty %}
+                <li>Sin candidatos aún</li>
+            {% endfor %}
+        </ul>
+    </div>
+{% endfor %}
+
+<a href="{% url 'index' %}">← Volver</a>
+{% endblock %}

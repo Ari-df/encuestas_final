@@ -1,0 +1,41 @@
+{% extends 'encuestas/base.html' %}
+{% block content %}
+<h2>📊 Resultados Generales - Elecciones Perú</h2>
+
+{% for item in datos %}
+<div style="border:1px solid #ddd; padding:15px; margin:20px 0;">
+    
+    <h3>{{ item.pregunta.texto }}</h3>
+    <p>Total de votos: <strong>{{ item.total_votos }}</strong></p>
+
+    <table style="width:100%; border-collapse:collapse;">
+        <thead>
+            <tr style="background:#c0392b; color:white;">
+                <th style="padding:8px;">Candidato</th>
+                <th style="padding:8px;">Votos</th>
+                <th style="padding:8px;">%</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for op in item.opciones %}
+            <tr style="border-bottom:1px solid #ddd;">
+                <td style="padding:8px;">{{ op.texto }}</td>
+                <td style="padding:8px; text-align:center;">{{ op.votos }}</td>
+                <td style="padding:8px; text-align:center;">{{ op.porcentaje|floatformat:1 }}%</td>
+            </tr>
+        {% empty %}
+            <tr>
+                <td colspan="3" style="padding:20px; text-align:center;">Sin votos aún</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% empty %}
+    <p>No hay encuestas disponibles aún.</p>
+{% endfor %}
+
+<a href="{% url 'index' %}" style="display:inline-block; margin-top:10px; background:#2ecc71; color:white; padding:10px 20px; text-decoration:none;">
+   ← Ir a votar
+</a>
+{% endblock %}
